@@ -1,0 +1,15 @@
+# Manual setup (the one-line installer creates its own compose file in /opt/smart-notes)
+services:
+  app:
+    image: ghcr.io/sahand363/smart-notes:latest
+    container_name: smart-notes
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      PORT_INTERNAL: "8080"
+      DATA_DIR: /data
+      APP_USER: admin
+      APP_PASSWORD: change-me
+    volumes:
+      - ./data:/data

@@ -344,3 +344,15 @@ html[data-font="system"] .brand, html[data-font="system"] .tb-name, html[data-fo
 .pin-pad button.pin-x { font-size: .95rem; background: transparent; border-color: transparent; }
 .pin-pad button:disabled { opacity: .4; }
 #pin-settings select { width: 100%; margin: 6px 0 10px; }
+
+/* v4.9.1: action row never pushes ✏️/📌 out of the card (card size unchanged) */
+.icard .iacts { min-width: 0; }
+.icard .iacts .grow { min-width: 0; }
+.icard .iacts button:not(.pinbtn):not([data-act=edit]) { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: clip; }
+.icard .iacts.tight .bl:not(.cl) { display: none; }
+.icard .iacts.tight button { padding-inline: 8px; }
+.icard .iacts { container-type: inline-size; }
+.icard .iacts.tight button.primary { flex: none; }
+@container (max-width: 190px) { .icard .iacts.tight .cl { display: none; } }
+.icard .iacts.tight { gap: 3px; }
+.icard .iacts.tight button { padding-inline: 6px; min-width: 28px; justify-content: center; }

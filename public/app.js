@@ -236,11 +236,11 @@ function infoCard(i, showCat) {
       <div class="ititle">${esc(i.title || (i.text ? i.text.split('\n')[0] : files[0]?.name || 'بدون عنوان'))}</div>
       <div class="imeta">${showCat && i.category ? `<span class="icat">${esc(i.category)}</span>` : ''}${imgs.length && i.text ? `<span class="itext">${esc(i.text)}</span>` : `<span class="idate">${esc(fmtDate(i.created_at))}</span>`}</div>
     </div>
-    <div class="iacts">
+    <div class="iacts${[i.text, url, imgs.length || files.length].filter(Boolean).length >= 2 ? ' tight' : ''}">
       ${i.text ? '<button data-act="copy" class="primary" title="کپی">📋<span class="bl cl"> کپی</span></button>' : ''}
       ${url ? '<button data-act="open" title="باز کردن لینک">🔗<span class="bl"> باز</span></button>' : ''}
-      ${imgs.length === 1 && !files.length ? '<button data-act="img">🖼️ کپی عکس</button>' : ''}
-      ${imgs.length > 1 || files.length ? '<button data-act="view">👁️ همه</button>' : ''}
+      ${imgs.length === 1 && !files.length ? '<button data-act="img" title="کپی عکس">🖼️<span class="bl"> کپی عکس</span></button>' : ''}
+      ${imgs.length > 1 || files.length ? '<button data-act="view" title="همه">👁️<span class="bl"> همه</span></button>' : ''}
       <span class="grow"></span><button data-act="pin" class="pinbtn${i.pinned ? ' on' : ''}" title="${i.pinned ? 'برداشتن از پرکاربردها' : 'سنجاق در بالا (در دسته‌اش هم می‌ماند)'}">📌</button><button data-act="edit" title="ویرایش">✏️</button>
     </div></div>`;
 }

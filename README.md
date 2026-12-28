@@ -94,6 +94,9 @@ npm install && npm start      # http://localhost:8080
 - 🔒 **The AI never sees this section**: it lives in its own table (`infos`) on the server and its own store on the phone, and is never passed to the classifier.
 - Synced with the Android app incrementally (only new or changed items travel, so images don't slow sync), and included in backup/restore.
 
+## v4.9.1 – card buttons fix
+- On a useful-info card with text and an image (or a link), ✏️ and 📌 no longer fall out of the card: secondary buttons become icon-only when space is tight. Card sizes unchanged.
+
 ## v4.9.0 – app PIN lock (Android, offline)
 - Settings › 🔒 قفل اپ: set, change or remove a 4-digit code. Stored only on the phone as a PBKDF2 hash; never synced or sent anywhere.
 - Asks for the code on start and after leaving the app (immediately, 1 min or 5 min). After 5 wrong tries: wait 30s, doubling up to 1h.
